@@ -1,13 +1,13 @@
 # kondate
 ![test](https://github.com/maru1117/robosys-2026/actions/workflows/test.yml/badge.svg)
 
-### kondateコマンド
-標準入力から与えた食材リスト(複数行のテキストデータ)をもとに、作れる料理を標準出力に提案するコマンドです。。表記ゆれ（「たまご」「卵」など）の統一や、不足食材の許容オプション（`-m`）に対応しています。
+## kondateコマンド
+標準入力から与えた食材リスト(複数行のテキストデータ)をもとに、作れる料理を標準出力に提案するコマンドです。表記ゆれ（「たまご」「卵」など）の統一や、不足食材の許容オプション（`-m`）に対応しています。
 
-#### インストール・準備
+## インストール・準備
 ```bash
 $ git clone https://github.com/maru1117/robosys-2026.git
-$cd robosys-2026
+$ cd robosys-2026
 $ chmod +x kondate
 ```
 
