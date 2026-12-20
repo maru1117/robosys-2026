@@ -44,5 +44,13 @@ out=$(echo "卵" | ./kondate -m abc 2>/dev/null)
 [ "$?" = 2 ]      || ng "$LINENO"
 [ "${out}" = "" ] || ng "$LINENO"
 
+### -e option test ###
+out=$(printf "卵\n豚肉\nキムチ\n" | ./kondate -e たまご)
+[ "$?" = 0 ] || ng "$LINENO"
+[ "$out" = "豚キムチ" ] || ng "$LINENO"
+out=$(printf "卵\n鶏肉\n玉ねぎ\nご飯\n" | ./kondate -e たまご)
+[ "$?" = 0 ] || ng "$LINENO"
+[ -z "$out" ] || ng "$LINENO"
+
 [ "${res}" = 0 ] && echo OK
 exit $res
