@@ -110,6 +110,13 @@ def parse_args():
         default=0,
         help="許容する不足食材の数（デフォルト: 0 = 手持ちだけで作れる料理のみ）",
     )
+    parser.add_argument(
+        "-e",
+        "--exclude",
+        nargs="+",
+        default=[],
+        help="除外する食材(アレルギーや苦手な食材をスペース区切りで複数指定可)",
+    )
     return parser.parse_args()
 
 
@@ -131,9 +138,14 @@ def main():
         print("エラー: 食材を標準入力から与えてください", file=sys.stderr)
         sys.exit(1)
 
+    # 除外食材を正規化
+    excluded = {normalize(item) for item in args.exclude}
+
     # 不足食材の数ごとに分類
     results = []
     for dish, req_items in RECIPES.items():
+        if req_items & excluded:
+            continue
         missing_items = sorted(req_items - ingredients)
         if len(missing_items) <= args.missing:
             results.append((len(missing_items), dish, missing_items))
